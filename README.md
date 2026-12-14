@@ -68,6 +68,9 @@ goes to the cloud.
    on-prem box, serving a quantized Qwen3 model over an OpenAI-compatible API.
 2. **Data:** synthetic Swiss documents (emails, invoices, notes) with planted names, AHV
    (social security) numbers, IBANs, addresses and phone numbers, so the labels come for free.
+   The numbers are random but realistic (real prefixes, valid check digits), and emails use
+   real providers, so a single value can match a real person's by chance. A cleaner set
+   would use `example.com` and number ranges that are never assigned.
 3. **Pseudonymize:** the local model replaces each entity with a placeholder such as
    `<PERSON_1>`, compared with a regex baseline.
 4. **Round trip:** the cloud LLM works on the redacted text and the placeholders are mapped
